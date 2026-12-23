@@ -118,6 +118,29 @@ function SystemMonitoring() {
   );
 }
 
+function LinkedLine({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(github\.com\/[\w.-]+\/[\w.-]+)/).map((part, i) =>
+        i % 2 ? (
+          <a
+            key={i}
+            href={`https://${part}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="underline underline-offset-4 hover:text-orange transition-colors"
+          >
+            {part}
+          </a>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 function TerminalBio() {
   const [screenIndex, setScreenIndex] = useState(0);
   const [lineIndex, setLineIndex] = useState(0);
@@ -272,7 +295,7 @@ function TerminalBio() {
         <div className="flex-1">
           {currentLines.slice(0, lineIndex).map((line, i) => (
             <div key={i} className={`${line.startsWith("moses@") ? "text-orange" : "text-white/60"} ${line === "" ? "h-4" : "mb-1.5"}`}>
-              {line}
+              <LinkedLine text={line} />
             </div>
           ))}
           {lineIndex < currentLines.length && (
