@@ -4,42 +4,44 @@ import { useRef, useState, useEffect } from "react";
 import {
   ArrowUpRight,
   Code2,
-  Network,
   Globe,
-  Palette,
-  Wrench,
-  GraduationCap,
-  Trophy,
-  Mail,
-  Phone,
-  MapPin,
-  Sparkles,
-  CircuitBoard,
   Cpu,
   Layers,
-  Terminal,
-  Activity,
+  Trophy,
+  Package,
 } from "lucide-react";
 import portrait from "@/assets/moses-portrait.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
-  head: () => ({
-    meta: [
-      { title: "Moses Salivio — Engineering Solutions" },
-      {
-        name: "description",
-        content:
-          "Engineering solutions from circuits to code. Bridging hardware thinking and software execution.",
-      },
-      { property: "og:title", content: "Moses Salivio — Engineering Solutions" },
-      {
-        property: "og:description",
-        content: "Bridging hardware thinking and software execution. Portfolio in deep charcoal & safety orange.",
-      },
-    ],
-  }),
 });
+
+const projects = [
+  {
+    title: "CP360 Asset Inventory",
+    repo: "CP-360-Asset-Inventory",
+    category: "Inventory management",
+    icon: Package,
+    description: "Teams can track equipment from purchase to handover. I added saved signatures to the request timeline and updated how the system generates signed PDF receipts.",
+    stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
+  },
+  {
+    title: "Local Athlete Spotlight",
+    repo: "local-athlete-spotlight",
+    category: "Community sports · Fork",
+    icon: Trophy,
+    description: "This fork of EricTheGreat25’s project brings athlete profiles, event schedules and sports news together. Visitors can search for athletes and explore upcoming events.",
+    stack: ["React", "TypeScript", "Express", "Supabase"],
+  },
+  {
+    title: "Digital Portfolio",
+    repo: "portfolio",
+    category: "Personal website",
+    icon: Globe,
+    description: "I built this site around an interactive terminal that walks through my background and projects. Vite generates the homepage ahead of time so visitors can read it while JavaScript loads.",
+    stack: ["TanStack Start", "Vite", "Tailwind CSS", "Vercel"],
+  },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -78,7 +80,6 @@ function Reveal({
 
 function SystemMonitoring() {
   const [time, setTime] = useState("");
-  const [latency, setLatency] = useState(24);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -90,14 +91,7 @@ function SystemMonitoring() {
       setTime(`${hours}:${minutes}:${seconds}`);
     }, 1000);
 
-    const latTimer = setInterval(() => {
-      setLatency(Math.floor(Math.random() * (42 - 18 + 1) + 18));
-    }, Math.random() * (5000 - 3000) + 3000);
-
-    return () => {
-      clearInterval(timer);
-      clearInterval(latTimer);
-    };
+    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -107,13 +101,10 @@ function SystemMonitoring() {
         <span className="font-mono text-[10px] text-white/80 tabular-nums">UTC+8 {time}</span>
       </div>
       <div className="h-6 w-px bg-white/10" />
-      <div className="flex items-center gap-3">
-        <div className="flex flex-col">
-          <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/30">Network Status</span>
-          <span className="font-mono text-[10px] text-white/80 tabular-nums uppercase">Latency: {latency}ms</span>
-        </div>
-        <div className="w-1.5 h-1.5 rounded-full bg-green-500 pulse-green shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
-      </div>
+      <a href="https://github.com/Bobecue" target="_blank" rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 font-mono text-xs text-white/80 hover:text-white">
+        @Bobecue <ArrowUpRight className="h-4 w-4" />
+      </a>
     </div>
   );
 }
@@ -163,11 +154,10 @@ function TerminalBio() {
       title: "Summary",
       lines: [
         "moses@portfolio:~$ cat summary.txt",
-        "CpE student with hands-on experience in systems-level programming,",
-        "network infrastructure, and full-stack web development.",
-        "Proficient in C++, TypeScript, and React.",
-        "Familiar with Linux, Git, and Cisco networking.",
-        "Eager to contribute to production-grade backend systems and data pipelines."
+        "I study computer engineering at CIT-U in Cebu.",
+        "I work with TypeScript across the browser and server.",
+        "For CP360, I worked on equipment handovers,",
+        "electronic signatures and PDF receipts."
       ]
     },
     {
@@ -188,26 +178,23 @@ function TerminalBio() {
       title: "Projects",
       lines: [
         "moses@portfolio:~$ cat projects.txt",
-        "[1] Local Athlete Spotlight — TypeScript, React, Vite, Node.js, Tailwind",
-        "    github.com/Bobecue/local-athlete-spotlight | 29 commits",
-        "    → Full-stack app: React/TS frontend + dedicated Node.js backend",
-        "    → 97%+ strict TypeScript coverage, production-grade structure",
-        "",
-        "[2] Network Infrastructure — Cisco, Subnetting, Routing Protocols",
-        "    → Configured topologies, static/dynamic routing, infra troubleshooting",
-        "",
-        "[3] Systems & OOP — C++, C#, Java",
-        "    → Data structures, memory management, backend logic in .NET"
+        ...projects.flatMap((project, i) => [
+          `[${i + 1}] ${project.title} · ${project.category}`,
+          project.stack.join(" · "),
+          `github.com/Bobecue/${project.repo}`,
+          "",
+        ]),
       ]
     },
     {
       title: "Skills",
       lines: [
         "moses@portfolio:~$ cat skills.txt",
-        "Languages:      C++  C#  Java  JavaScript  TypeScript  Python(learning)",
-        "Web/Backend:    React  Node.js  Next.js  REST APIs  Tailwind CSS",
-        "Infrastructure: Linux  Git  Cisco  TCP/IP  Subnetting  OBS",
-        "Methodologies:  OOP  Agile  Cross-functional collaboration",
+        "Languages      TypeScript, JavaScript, C++, C#, Java",
+        "Frontend       React, Next.js, Tailwind CSS",
+        "Backend        Node.js, NestJS, Express",
+        "Data           PostgreSQL, Prisma, Supabase",
+        "Tools          Git, Vite, Vercel, Linux",
         "",
         "moses@portfolio:~$ _"
       ]
@@ -290,7 +277,7 @@ function TerminalBio() {
           bash — {screenIndex + 1} / {screens.length}
         </div>
       </div>
-      <div className="p-8 text-white/80 relative min-h-[400px] flex flex-col">
+      <div className="p-8 text-white/80 relative [overflow-wrap:anywhere] min-h-[400px] flex flex-col">
         <div className="scanline" />
         <div className="flex-1">
           {currentLines.slice(0, lineIndex).map((line, i) => (
@@ -324,54 +311,6 @@ function TerminalBio() {
   );
 }
 
-function NetworkTopology() {
-  return (
-    <div className="absolute inset-0 z-0 pointer-events-none opacity-15 overflow-hidden">
-      <svg className="w-full h-full" viewBox="0 0 400 300">
-        {/* Connections */}
-        {[
-          [100, 150, 200, 80],
-          [100, 150, 200, 220],
-          [200, 80, 300, 150],
-          [200, 220, 300, 150],
-          [200, 80, 200, 220],
-        ].map(([x1, y1, x2, y2], i) => (
-          <motion.line
-            key={i}
-            x1={x1} y1={y1} x2={x2} y2={y2}
-            stroke="var(--orange)"
-            strokeWidth="1"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              repeatType: "reverse",
-              delay: i * 0.5,
-            }}
-          />
-        ))}
-        {/* Nodes */}
-        {[
-          [100, 150], [200, 80], [200, 220], [300, 150], [200, 150]
-        ].map(([cx, cy], i) => (
-          <motion.circle
-            key={i}
-            cx={cx} cy={cy} r="4"
-            fill="var(--orange)"
-            animate={{ r: [4, 6, 4], opacity: [0.3, 0.8, 0.3] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              delay: i * 0.6,
-            }}
-          />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
 function MagneticButton({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -400,19 +339,6 @@ function MagneticButton({ children, className = "" }: { children: React.ReactNod
     >
       {children}
     </motion.div>
-  );
-}
-
-function SplitText({ text }: { text: string; delay?: number }) {
-  const letters = text.split("");
-  return (
-    <span className="inline-block align-bottom">
-      {letters.map((letter, i) => (
-        <span key={i} className="inline-block whitespace-pre">
-          {letter}
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -471,8 +397,8 @@ function Index() {
           </a>
           <div className="flex items-center gap-8">
             <div className="hidden items-center gap-10 text-[10px] font-medium uppercase tracking-[0.3em] text-white/50 lg:flex">
-              <a href="#work" className="hover:text-orange transition-colors">Solutions</a>
-              <a href="#about" className="hover:text-orange transition-colors">Approach</a>
+              <a href="#work" className="hover:text-orange transition-colors">Projects</a>
+              <a href="#about" className="hover:text-orange transition-colors">About</a>
               <a href="#contact" className="hover:text-orange transition-colors">Contact</a>
             </div>
             <SystemMonitoring />
@@ -505,26 +431,24 @@ function Index() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-orange" />
             </span>
             <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/40">
-              System Status: High Performance
+              Moses Andrew Salivio · @Bobecue
             </span>
           </div>
 
           <h1 className="font-display text-[clamp(2.5rem,8vw,6rem)] font-bold leading-[1.1] tracking-tight text-white text-balance">
-            <SplitText text="Engineering solutions from" delay={0.2} /> <br />
-            <span className="text-orange">
-              <SplitText text="circuits to code." delay={0.8} />
-            </span>
+            Engineering from <br />
+            <span className="text-orange">circuits to code.</span>
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-lg text-white/40 font-light leading-relaxed">
-            Bridging hardware thinking and software execution to build
-            robust, scalable, and high-performance systems.
+            I’m a computer engineering student in Cebu. I build web applications with
+            TypeScript, from equipment tracking tools to this interactive portfolio.
           </p>
 
           <div className="mt-12 flex flex-wrap items-center justify-center gap-6">
             <MagneticButton>
               <a
-                href="/resume.pdf"
+                href="/moses-salivio-resume.pdf"
                 target="_blank"
                 className="shimmer-btn group relative block overflow-hidden rounded-full bg-orange px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-black transition-all"
               >
@@ -559,119 +483,43 @@ function Index() {
             <div className="mb-4 flex items-center gap-4">
               <div className="h-px w-12 bg-orange" />
               <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-orange font-bold">
-                01 — Case Studies
+                01 — Selected work
               </div>
             </div>
-            <h2 className="font-display text-5xl font-bold tracking-tight text-white md:text-7xl">
-              Engineered <br />
-              <span className="text-white/20 italic">at scale.</span>
+            <h2 className="font-display text-4xl font-bold tracking-tight text-white md:text-7xl">
+              GitHub <span className="text-orange italic">projects.</span>
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-6 h-auto md:h-[700px]">
-            {/* Project 1: Real-Time Event Ops */}
-            <Reveal className="md:col-span-4 md:row-span-1 h-full">
-              <div className="glass-card group relative h-full min-h-[350px] overflow-hidden rounded-[32px] p-10 flex flex-col justify-between">
-                <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-30 transition-opacity">
-                  <CircuitBoard className="w-32 h-32 text-orange" />
-                </div>
-                <div>
-                  <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/5 bg-white/[0.03] px-4 py-1.5 backdrop-blur-md">
-                    <div className="h-1 w-1 rounded-full bg-orange animate-pulse" />
-                    <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/50">Infrastructure</span>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {projects.map((project, i) => (
+              <Reveal key={project.repo} delay={i * 0.1}>
+                <article className="glass-card group flex h-full flex-col rounded-[32px] p-7 sm:p-9">
+                  <div className="mb-8 flex items-center gap-3">
+                    <project.icon className="h-6 w-6 shrink-0 text-orange" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/65">
+                      {project.category}
+                    </span>
                   </div>
-                  <h3 className="font-display text-4xl font-bold text-white mb-4">Real-Time Event Ops</h3>
-                  <p className="max-w-md text-white/40 leading-relaxed font-light">
-                    Mission-critical technical operations for high-stakes environments. 
-                    Managed OBS infrastructure and performed real-time troubleshooting to maintain system uptime.
-                  </p>
-                </div>
-                <div className="flex items-center justify-between pt-10">
-                  <div className="flex gap-4 font-mono text-[10px] text-white/30 uppercase tracking-widest">
-                    <span>Performance</span>
-                    <span>Monitoring</span>
-                  </div>
-                  <div className="h-12 w-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-orange group-hover:border-orange transition-all">
-                    <ArrowUpRight className="w-5 h-5 group-hover:text-black transition-colors" />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Project 2: Local Athlete Spotlight */}
-            <Reveal delay={0.1} className="md:col-span-2 md:row-span-2 h-full">
-              <div className="glass-card group relative h-full min-h-[400px] overflow-hidden rounded-[32px] p-10 flex flex-col justify-between border-orange/10">
-                <div className="absolute top-4 right-4 z-10">
-                   <div className="bg-orange/10 border border-orange/30 px-3 py-1 rounded-full text-[8px] font-bold text-orange tracking-widest pulse-orange">
-                     29 PRODUCTION COMMITS
-                   </div>
-                </div>
-                <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-orange/5 to-transparent" />
-                <div>
-                  <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/5 bg-white/[0.03] px-4 py-1.5 backdrop-blur-md">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/50">Full-Stack</span>
-                  </div>
-                  <h3 className="font-display text-3xl font-bold text-white mb-4">Local Athlete Spotlight</h3>
-                  <p className="text-white/40 leading-relaxed font-light">
-                    Architected a full-stack React/Node.js app with 97% TypeScript coverage to showcase rising talent.
-                  </p>
-                  
-                  {/* Tech Stack Row */}
-                  <div className="mt-8 flex flex-wrap gap-4">
-                    {[
-                      { icon: Globe, name: 'React' },
-                      { icon: Cpu, name: 'Node.js' },
-                      { icon: Code2, name: 'TypeScript' }
-                    ].map(tech => (
-                      <div key={tech.name} className="flex items-center gap-2">
-                        <tech.icon className="w-4 h-4 text-orange" />
-                        <span className="font-mono text-[8px] uppercase tracking-widest text-white/50" style={{ fontVariant: 'small-caps' }}>{tech.name}</span>
-                      </div>
+                  <h3 className="mb-4 font-display text-3xl font-bold tracking-tight text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mb-8 flex-1 leading-relaxed text-white/70">{project.description}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {project.stack.map((tool) => (
+                      <li key={tool} className="rounded-full border border-white/15 px-3 py-1 font-mono text-xs text-white/75">
+                        {tool}
+                      </li>
                     ))}
-                  </div>
-                </div>
-                <div className="relative">
-                  <div className="mt-10 grid grid-cols-2 gap-4">
-                    <div className="h-32 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-center group-hover:border-orange/20 transition-all">
-                      <Cpu className="w-8 h-8 text-white/10" />
-                    </div>
-                    <div className="h-32 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-center group-hover:border-orange/20 transition-all">
-                      <Layers className="w-8 h-8 text-white/10" />
-                    </div>
-                  </div>
-                  <a 
-                    href="https://github.com/Bobecue/local-athlete-spotlight" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] text-orange uppercase tracking-widest hover:translate-x-1 transition-transform"
-                  >
-                    <span>Explore System</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                  </ul>
+                  <a href={`https://github.com/Bobecue/${project.repo}`} target="_blank"
+                    rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}
+                    className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-orange hover:underline">
+                    View on GitHub <ArrowUpRight className="h-4 w-4" />
                   </a>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Project 3: Network Infrastructure Design */}
-            <Reveal delay={0.2} className="md:col-span-4 md:row-span-1 h-full">
-              <div className="glass-card group relative h-full min-h-[300px] overflow-hidden rounded-[32px] p-10 flex flex-col justify-between">
-                <NetworkTopology />
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 relative z-10">
-                  <div>
-                    <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/5 bg-white/[0.03] px-4 py-1.5 backdrop-blur-md">
-                      <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/50">Networking</span>
-                    </div>
-                    <h3 className="font-display text-4xl font-bold text-white mb-4">Network Infrastructure</h3>
-                    <p className="max-w-sm text-white/40 leading-relaxed font-light">
-                      Configuring network topologies using Cisco equipment, subnetting, and routing protocols—foundational for edge-to-cloud management.
-                    </p>
-                  </div>
-                  <div className="flex-1 max-w-[200px] h-32 rounded-2xl border border-white/5 bg-white/[0.01] overflow-hidden relative group-hover:border-orange/30 transition-all">
-                     <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,var(--orange)_1px,transparent_1px)] bg-[length:16px_16px]" />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -686,17 +534,17 @@ function Index() {
                 02 — Technical Core
               </div>
             </div>
-            <h2 className="font-display text-5xl font-bold tracking-tight text-white md:text-7xl">
-              Languages <span className="text-white/20">&</span> <br />
+            <h2 className="font-display text-4xl font-bold tracking-tight text-white md:text-7xl">
+              Skills <span className="text-white/20">&</span> <br />
               <span className="text-orange italic">Tooling.</span>
             </h2>
           </Reveal>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {['C++', 'C#', 'Java', 'JS', 'TS', 'Python'].map((lang, i) => (
+            {['TypeScript', 'React', 'Next.js', 'NestJS', 'Prisma', 'PostgreSQL'].map((lang, i) => (
               <Reveal key={lang} delay={i * 0.05}>
-                <div className="glass-card group flex flex-col items-center justify-center p-8 rounded-2xl">
-                  <span className="font-display text-2xl font-bold text-white/60 group-hover:text-orange transition-colors">{lang}</span>
+                <div className="glass-card group flex flex-col items-center justify-center px-2 py-8 rounded-2xl">
+                  <span className="font-display text-lg font-bold text-white/75 group-hover:text-orange transition-colors">{lang}</span>
                 </div>
               </Reveal>
             ))}
@@ -704,9 +552,9 @@ function Index() {
 
           <Reveal delay={0.4} className="mt-12 grid md:grid-cols-3 gap-6">
             {[
-              { title: 'Version Control', value: 'Git (29+ Commits)', icon: Sparkles },
-              { title: 'Environment', value: 'Linux Systems', icon: Cpu },
-              { title: 'Methodology', value: 'Agile Rituals', icon: Layers },
+              { title: 'Version control', value: 'Git & GitHub', icon: Code2 },
+              { title: 'Server', value: 'Node.js & Express', icon: Cpu },
+              { title: 'Build & deploy', value: 'Vite & Vercel', icon: Layers },
             ].map((tool) => (
               <div key={tool.title} className="glass-card p-8 rounded-2xl flex items-center gap-6">
                 <tool.icon className="w-6 h-6 text-orange" />
@@ -741,13 +589,13 @@ function Index() {
              <div className="aspect-[4/5] rounded-[40px] overflow-hidden border border-white/10 relative group">
                 <img 
                   src={portrait} 
-                  alt="Moses Salivio" 
+                  alt="Moses Andrew Salivio" 
                   loading="lazy"
                   className="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-1000" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60" />
                 <div className="absolute bottom-10 left-10">
-                  <div className="font-display text-2xl font-bold text-white mb-1">Moses Salivio</div>
+                  <div className="font-display text-2xl font-bold text-white mb-1">Moses Andrew Salivio</div>
                   <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-orange uppercase" style={{ fontVariant: 'small-caps' }}>Athlete of the Year</div>
                 </div>
              </div>
@@ -760,7 +608,7 @@ function Index() {
       <section id="contact" className="relative px-6 py-40 bg-[#0a0a0a]">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <h2 className="font-display text-6xl font-bold tracking-tight text-white mb-8">
+            <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white mb-8">
               Let's build the <br />
               <span className="text-orange">future of engineering.</span>
             </h2>
@@ -771,7 +619,7 @@ function Index() {
             <div className="flex flex-col items-center gap-8">
               <a 
                 href="mailto:saliviomosesandrew8@gmail.com"
-                className="text-2xl font-display font-medium text-white hover:text-orange transition-colors underline underline-offset-8 decoration-white/10 hover:decoration-orange"
+                className="text-lg sm:text-2xl break-all font-display font-medium text-white hover:text-orange transition-colors underline underline-offset-8 decoration-white/10 hover:decoration-orange"
               >
                 saliviomosesandrew8@gmail.com
               </a>
@@ -784,7 +632,7 @@ function Index() {
 
         <footer className="mt-40 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/20">
-            © 2026 Moses Salivio — All Rights Reserved
+            © 2026 Moses Andrew Salivio — All Rights Reserved
           </div>
           <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/20">
             Engineered in Cebu, PH
