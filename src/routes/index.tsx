@@ -13,6 +13,9 @@ import {
   Database,
   Braces,
   Wrench,
+  Network,
+  Video,
+  GraduationCap,
   Trophy,
   Package,
   Copy,
@@ -30,7 +33,7 @@ const projects = [
     category: "Inventory management",
     icon: Package,
     description:
-      "Teams can track equipment from purchase to handover. I added saved signatures to the request timeline and updated how the system generates signed PDF receipts.",
+      "I added electronic signatures to the equipment request timeline. Teams can now see who signed for an item and generate a PDF receipt without asking for a second signature.",
     stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
   },
   {
@@ -55,14 +58,48 @@ const projects = [
 ];
 
 const skills = [
-  { name: "Languages", icon: Braces, tools: "TypeScript, JavaScript, C++, C#, Java" },
-  { name: "Frontend", icon: CodeXml, tools: "React, Next.js, Tailwind CSS" },
   {
     name: "Backend & data",
     icon: Database,
-    tools: "Node.js, NestJS, Express, PostgreSQL, Prisma, Supabase",
+    tools: "TypeScript, Node.js, NestJS, REST APIs, Prisma, PostgreSQL",
+    example:
+      "For CP360, I used the signing history on an equipment request to decide when a PDF receipt still needed a signature.",
   },
-  { name: "Development tools", icon: Wrench, tools: "Git, Linux, Vite, Vercel" },
+  {
+    name: "Frontend development",
+    icon: CodeXml,
+    tools: "React, Next.js, JavaScript, Tailwind CSS",
+    example:
+      "I built the interactive terminal on this site and adapted the project previews for touchscreens, keyboards and reduced motion.",
+  },
+  {
+    name: "Systems & programming",
+    icon: Braces,
+    tools: "C++, C#, .NET, Java, Data structures",
+    example:
+      "In coursework, I used pointers to manage memory in C++, wrote backend logic in C# and built class-based applications in Java.",
+  },
+  {
+    name: "Networking",
+    icon: Network,
+    tools: "Cisco, TCP/IP, Subnetting, Routing",
+    example:
+      "I designed Cisco network topologies in class, divided networks into subnets and diagnosed connectivity issues with static and dynamic routes.",
+  },
+  {
+    name: "Development & deployment",
+    icon: Wrench,
+    tools: "Git, Linux, Vite, Vercel",
+    example:
+      "When this portfolio deployed with a blank homepage, I changed the build to generate the HTML in advance and tested the published site at several screen sizes.",
+  },
+  {
+    name: "Design & live production",
+    icon: Video,
+    tools: "OBS Studio, Figma, Photoshop, Illustrator, Premiere Pro",
+    example:
+      "At USC, I ran live broadcasts in OBS and troubleshot technical problems while events were on air. I also reviewed visuals for consistency across campaigns.",
+  },
 ];
 
 function ProfileTerminal() {
@@ -124,7 +161,7 @@ function Navigation() {
         MS<span>.</span>
       </a>
       <nav aria-label="Main">
-        {["Projects", "Experience", "Skills"].map((label) => {
+        {["Projects", "About", "Experience", "Skills"].map((label) => {
           const id = label.toLowerCase();
           return (
             <a key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>
@@ -241,8 +278,8 @@ function Index() {
               Salivio<span>.</span>
             </h1>
             <p className="intro">
-              I build full-stack web applications with TypeScript. For CP360, I worked on equipment
-              tracking, electronic signatures and signed PDF receipts.
+              I build full-stack web applications with TypeScript, React and Node.js. I am looking
+              for a software engineering internship or entry-level role.
             </p>
             <p className="location">
               <MapPin size={16} /> Mandaue, Cebu, Philippines <i /> CIT-U ’28
@@ -302,38 +339,86 @@ function Index() {
             ))}
           </div>
         </section>
+        <section className="block-section bio" id="about">
+          <div>
+            <h2>About me</h2>
+            <p className="lead">
+              I’m a computer engineering student in Cebu. I like figuring out what happens between a
+              click on a screen and a change in a database.
+            </p>
+            <p>
+              That’s what drew me to the handover process in CP360. Someone who had already signed
+              for equipment could be asked to sign again. I updated the receipt flow so it could
+              reuse the signature on file.
+            </p>
+            <p>
+              I also learned to troubleshoot under pressure at student events. When a livestream ran
+              into trouble, I had to find the cause while keeping the rest of the team informed.
+            </p>
+            <p>
+              I’m looking for an internship or entry-level role in backend or full-stack
+              development. I’d especially like to work on APIs and data pipelines.
+            </p>
+          </div>
+          <aside aria-label="Education and honors">
+            <h3>
+              <GraduationCap size={24} /> Education &amp; honors
+            </h3>
+            <div>
+              <small>2025 – 2028 · Expected</small>
+              <h4>Cebu Institute of Technology – University</h4>
+              <p>BS in Computer Engineering</p>
+            </div>
+            <div>
+              <small>2023 – 2025</small>
+              <h4>University of San Carlos</h4>
+              <p>Computer Engineering coursework before transferring to CIT-U</p>
+            </div>
+            <div>
+              <small>2017 – 2023</small>
+              <h4>Baleno National High School</h4>
+              <p>STEM track · Graduated with honors</p>
+              <p className="award">
+                <Trophy size={16} /> Athlete of the Year
+              </p>
+            </div>
+          </aside>
+        </section>
         <section className="block-section split" id="experience">
           <h2>Experience</h2>
           <div>
             <div className="entry">
               <small>2023 – 2024</small>
-              <h3>Creative Lead · USC CpE Creatives</h3>
+              <h3>Creative Lead · USC Computer Engineering Creatives</h3>
               <p>
-                I ran live streams in OBS, resolved technical issues during events and reviewed
-                digital assets across 10+ campaigns.
+                I coordinated designers, logistics teams and technical crews for student events. I
+                reviewed promotional materials across 10+ campaigns and managed live broadcasts.
               </p>
             </div>
             <div className="entry">
               <small>2021 – 2024</small>
               <h3>Technical &amp; Operations · Student Council</h3>
-              <p>I coordinated team workflows and projects across student organizations.</p>
-            </div>
-            <div className="entry">
-              <small>Expected 2028</small>
-              <h3>Computer Engineering · CIT-U</h3>
-              <p>Cebu Institute of Technology – University</p>
+              <p>
+                From senior high school through college, I helped student organizations divide up
+                tasks, track deadlines and plan activities around class schedules.
+              </p>
             </div>
           </div>
         </section>
-        <section className="block-section split" id="skills">
+        <section className="block-section" id="skills">
           <h2>Technical skills</h2>
           <div>
             <div className="skills">
-              {skills.map(({ name, icon: Icon, tools }) => (
+              {skills.map(({ name, icon: Icon, tools, example }) => (
                 <div key={name}>
                   <Icon size={22} />
                   <h3>{name}</h3>
-                  <p>{tools}</p>
+                  <p>{example}</p>
+                  <ul>
+                    {tools.split(", ").map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>

@@ -1029,3 +1029,97 @@ body {
     scale: 1;
   }
 }
+.bio {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 7%;
+  align-items: start;
+}
+.bio p {
+  margin-top: 16px;
+}
+.bio .lead {
+  font-size: clamp(18px, 1.6vw, 22px);
+  color: #eee;
+  letter-spacing: -0.025em;
+  line-height: 1.5;
+  margin-top: 24px;
+}
+.bio aside {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ff895410, #ffffff04);
+}
+.bio h3,
+.award {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+}
+.bio svg,
+.bio .award {
+  color: var(--accent);
+}
+.bio aside div {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 18px;
+}
+.bio h4 {
+  font-weight: 600;
+  margin-top: 5px;
+}
+.bio aside p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.skills {
+  margin-top: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.skills > div {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+.skills h3 {
+  margin-top: 16px;
+  font-size: 20px;
+}
+.skills p {
+  margin-bottom: 20px;
+}
+.skills ul {
+  margin-bottom: 0;
+}
+@media (max-width: 1020px) {
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bio {
+    gap: 4%;
+  }
+  .bio aside {
+    padding: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .bio {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .skills {
+    grid-template-columns: 1fr;
+  }
+  .skills > div {
+    padding: 20px;
+  }
+  nav {
+    gap: 4px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+}
