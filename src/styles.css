@@ -673,7 +673,20 @@ header:after {
 article {
   position: relative;
 }
-.copy a:after {
+.project-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.demo-link {
+  position: relative;
+  z-index: 1;
+}
+article[data-project="TraceTide"] .art {
+  --tone: #65dbea;
+}
+.copy a:first-child:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1129,9 +1142,6 @@ body {
   }
   .cards article {
     grid-column: span 2;
-  }
-  .cards article:nth-last-child(-n + 2) {
-    grid-column: span 3;
   }
 }
 article[data-project="RhizoGuard"] .art {

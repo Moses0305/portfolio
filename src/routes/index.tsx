@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import {
   ArrowDown,
+  Activity,
   Leaf,
   LockKeyhole,
   ArrowUp,
@@ -37,6 +38,16 @@ const projects = [
     description:
       "I added electronic signatures to the equipment request timeline. Teams can now see who signed for an item and generate a PDF receipt without asking for a second signature.",
     stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
+  },
+  {
+    title: "TraceTide",
+    repo: "TraceTide",
+    category: "IoT · Sensor diagnostics",
+    icon: Activity,
+    description:
+      "I built a browser dashboard and Node.js CLI to flag gaps, spikes and flatlines in sensor logs. Replay a synthetic water-level trace or inspect your own CSV locally.",
+    stack: ["JavaScript", "Node.js", "SVG", "GitHub Actions"],
+    demo: "https://moses0305.github.io/TraceTide/",
   },
   {
     title: "RhizoGuard",
@@ -254,6 +265,23 @@ function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
             <i />
           </div>
         </div>
+      ) : project.repo === "TraceTide" ? (
+        <div className="water-chart">
+          <div>
+            <project.icon size={20} /> Signal inspector
+          </div>
+          <svg viewBox="0 0 180 50" fill="none" stroke="currentColor">
+            <path
+              d="M1 28L14 25 18 29 23 24 31 28 39 5 44 27 57 32 64 28 M86 32L95 24 101 29 134 29 145 23 155 43 162 23 178 26"
+              pathLength="1"
+              strokeWidth="2"
+            />
+            <path d="M65 5h20v38H65z" fill="#ffce7430" stroke="#ffce74" strokeDasharray="3 3" />
+            <circle cx="39" cy="5" r="3" fill="#fc7373" />
+            <circle cx="155" cy="43" r="3" fill="#fc7373" />
+          </svg>
+          <div>172 readings · 4 flags</div>
+        </div>
       ) : project.repo === "RhizoGuard" ? (
         <div className="water-chart">
           <div>
@@ -385,9 +413,20 @@ function Index() {
                       <li key={s}>{s}</li>
                     ))}
                   </ul>
-                  <a href={github + "/" + p.repo} aria-label={"View " + p.title + " on GitHub"}>
-                    View code <ArrowUpRight size={16} />
-                  </a>
+                  <div className="project-links">
+                    <a href={github + "/" + p.repo} aria-label={"View " + p.title + " on GitHub"}>
+                      View code <ArrowUpRight size={16} />
+                    </a>
+                    {p.demo && (
+                      <a
+                        className="demo-link"
+                        href={p.demo}
+                        aria-label={"Try the " + p.title + " demo"}
+                      >
+                        Try demo <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
