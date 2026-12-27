@@ -624,3 +624,408 @@ footer {
     scroll-behavior: smooth;
   }
 }
+
+html {
+  scroll-padding-top: 90px;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #0a0a0adb;
+  backdrop-filter: blur(20px);
+  margin-inline: calc((100% - 100cqw) / 2);
+  padding-inline: calc((100cqw - 100%) / 2);
+}
+nav a {
+  position: relative;
+}
+nav a:after,
+header:after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+nav a:is(:hover, [aria-current]):after {
+  transform: scaleX(1);
+}
+header:after {
+  bottom: -1px;
+  transition: none;
+}
+[aria-current] {
+  color: var(--accent);
+}
+.eyebrow {
+  gap: 12px;
+}
+.satellites {
+  position: absolute;
+  inset: 0;
+}
+article {
+  position: relative;
+}
+.copy a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+article:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+article:is(:hover, :focus-within) .copy a {
+  color: var(--accent);
+}
+.art {
+  height: 200px;
+  overflow: hidden;
+}
+.art:before {
+  width: 215px;
+  height: 215px;
+  opacity: 0.12;
+}
+.preview {
+  position: relative;
+  width: min(208px, 73%);
+  background: #111114;
+  border: 1px solid color-mix(in srgb, currentColor 44%, transparent);
+  border-radius: 10px;
+  box-shadow: 0 18px 28px #0006;
+  transform: rotate(-4deg);
+  font-size: 12px;
+  font-weight: 600;
+}
+article:nth-child(2) .preview {
+  transform: rotate(4deg);
+}
+.window-bar {
+  display: flex;
+  gap: 4px;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.window-bar i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+.inventory,
+.stats,
+.code-sample {
+  height: 106px;
+  padding: 12px 15px;
+}
+.inventory div,
+.stats div,
+.email-actions,
+.email-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.inventory div + div {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #ddd;
+}
+.inventory > svg {
+  width: 100%;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 14px;
+}
+.stats div {
+  width: 100%;
+}
+.stats i {
+  width: 9%;
+  border-radius: 3px;
+  background: linear-gradient(currentColor, #86caff38);
+  transform-origin: bottom;
+}
+.code-sample {
+  font:
+    12px/1.7 Consolas,
+    monospace;
+  color: #eee;
+}
+.code-sample strong {
+  color: var(--tone);
+}
+.code-sample i {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  background: var(--tone);
+  margin-left: 5px;
+}
+#experience > div {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+  margin-left: 6px;
+}
+.entry {
+  position: relative;
+}
+.entry:before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 7px;
+  border: 2px solid var(--accent);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #121212;
+  box-shadow: 0 0 0 6px #201611;
+}
+.entry + .entry:before {
+  top: 32px;
+}
+.entry:hover:before {
+  background: var(--accent);
+}
+.skills {
+  gap: 14px;
+}
+.skills > div,
+details,
+.email-actions button {
+  padding: 20px;
+  background: linear-gradient(125deg, #ffffff09, #ffffff03);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.skills > div:hover,
+details[open],
+.email-actions button:hover {
+  border-color: #ff895475;
+}
+.email-actions {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.email-actions button {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+.email-actions span {
+  color: inherit;
+}
+.console button {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.console button[aria-pressed="true"] {
+  background: #ff895421;
+  text-decoration: none;
+  color: var(--accent);
+}
+@media (max-width: 960px) {
+  .art {
+    height: 100%;
+  }
+  .art b {
+    top: 8px;
+    left: 10px;
+  }
+  .preview {
+    width: 94%;
+    max-width: 208px;
+  }
+  .code-sample,
+  .inventory,
+  .stats {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 118px;
+  }
+  .art {
+    height: 190px;
+  }
+  .preview {
+    width: 75%;
+  }
+  .skills > div {
+    padding: 16px;
+  }
+  .email-actions {
+    gap: 12px;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes drift {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.32;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div:first-child > *,
+  .orbit,
+  details[open] .console {
+    animation: arrive 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .hero h1 {
+    animation-delay: 0.08s;
+  }
+  .hero .intro {
+    animation-delay: 0.16s;
+  }
+  .hero .location {
+    animation-delay: 0.22s;
+  }
+  .hero .actions {
+    animation-delay: 0.3s;
+  }
+  .satellites {
+    animation: drift 36s linear infinite;
+  }
+  .orbit:hover .satellites {
+    animation-play-state: paused;
+  }
+  .preview,
+  .skills > div,
+  .entry:before,
+  a svg,
+  .skills svg,
+  .email-actions button {
+    transition: all 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  article:is(:hover, :focus-within) .preview {
+    transform: rotate(0) scale(1.06);
+  }
+  article:is(:hover, :focus-within) path[pathLength] {
+    stroke-dasharray: 1;
+    animation: draw 1.2s ease-out;
+  }
+  article:is(:hover, :focus-within) .stats i {
+    animation: rise 0.5s backwards;
+  }
+  article:is(:hover, :focus-within) .code-sample i {
+    animation: blink 0.8s steps(1) 5;
+  }
+  .skills > div:hover,
+  .actions a:hover,
+  .email-actions button:hover {
+    transform: translateY(-3px);
+  }
+  .skills > div:hover svg {
+    transform: rotate(-10deg) scale(1.12);
+  }
+  article:is(:hover, :focus-within) .copy svg,
+  .heading a:hover svg,
+  .contact:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .actions .primary:hover svg {
+    transform: translateY(3px);
+  }
+  @supports (animation-timeline: view()) {
+    header:after {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+    article,
+    .entry,
+    .skills > div,
+    .block-section h2 {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 110px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  container-type: inline-size;
+}
+.code-sample div:is(:nth-child(2), :nth-child(3)) {
+  padding-left: 1em;
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .preview {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes unfold {
+  from {
+    scale: 0.87;
+  }
+  to {
+    transform: rotate(0);
+    scale: 1;
+  }
+}

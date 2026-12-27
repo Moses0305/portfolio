@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -15,7 +15,8 @@ import {
   Wrench,
   Trophy,
   Package,
-  Globe,
+  Copy,
+  Check,
 } from "lucide-react";
 import portrait from "@/assets/moses-portrait.jpg";
 export const Route = createFileRoute("/")({ component: Index });
@@ -44,8 +45,9 @@ const projects = [
   {
     title: "Digital Portfolio",
     repo: "portfolio",
+    icon: CodeXml,
     category: "Personal website",
-    icon: Globe,
+
     description:
       "I built this site around an interactive terminal that walks through my background and projects. Vite generates the homepage ahead of time so visitors can read it while JavaScript loads.",
     stack: ["TanStack Start", "Vite", "Tailwind CSS", "Vercel"],
@@ -94,22 +96,141 @@ function ProfileTerminal() {
   );
 }
 
+function Navigation() {
+  const [current, setCurrent] = useState("");
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    function update() {
+      let selected = "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= Math.max(150, window.innerHeight * 0.3))
+          selected = section.id;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)
+        selected = "contact";
+      setCurrent(selected);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return (
+    <header>
+      <a href="#top" className="logo" aria-label="Moses Andrew Salivio home">
+        MS<span>.</span>
+      </a>
+      <nav aria-label="Main">
+        {["Projects", "Experience", "Skills"].map((label) => {
+          const id = label.toLowerCase();
+          return (
+            <a key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>
+              {label}
+            </a>
+          );
+        })}
+      </nav>
+      <a
+        className="contact"
+        aria-current={current === "contact" ? "location" : undefined}
+        href="#contact"
+      >
+        Get in touch <ArrowUpRight size={17} />
+      </a>
+    </header>
+  );
+}
+
+function EmailActions() {
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    if (!status) return;
+    const timeout = setTimeout(() => setStatus(""), 2800);
+    return () => clearTimeout(timeout);
+  }, [status]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("Copied");
+    } catch {
+      setStatus("Select the address to copy it");
+    }
+  }
+  return (
+    <div className="email-actions">
+      <a href={"mailto:" + email}>
+        <Mail size={20} />
+        {email}
+      </a>
+      <button onClick={copy}>
+        {status === "Copied" ? <Check size={16} /> : <Copy size={16} />}
+        <span role="status">{status || "Copy email"}</span>
+      </button>
+    </div>
+  );
+}
+
+function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
+  return (
+    <div className="preview" aria-hidden="true">
+      <div className="window-bar">
+        <i />
+        <i />
+        <i />
+      </div>
+      {project.repo === "portfolio" ? (
+        <div className="code-sample">
+          <div>
+            <strong>const</strong> developer = &#123;
+          </div>
+          <div>
+            name: <strong>'Moses Salivio'</strong>,
+          </div>
+          <div>
+            stack: <strong>'TypeScript'</strong>
+          </div>
+          <div>
+            &#125;
+            <i />
+          </div>
+        </div>
+      ) : project.repo === "local-athlete-spotlight" ? (
+        <div className="stats">
+          <div>
+            <project.icon size={30} />
+            <strong>Athlete profile</strong>
+          </div>
+          {[45, 66, 40, 76, 56, 88, 69, 100].map((height, i) => (
+            <i key={i} style={{ height: height * 0.39, animationDelay: i * 45 + "ms" }} />
+          ))}
+        </div>
+      ) : (
+        <div className="inventory">
+          <div>
+            <project.icon size={22} />
+            Equipment handover
+          </div>
+          <div>
+            <Check size={14} /> Signature saved
+          </div>
+          <svg viewBox="0 0 170 30">
+            <path
+              pathLength="1"
+              d="M4 24Q39 -12 22 21T46 9Q29 34 60 15T71 19Q63 28 84 18T96 21L160 14"
+            />
+          </svg>
+        </div>
+      )}
+    </div>
+  );
+}
 function Index() {
   return (
     <div className="wrap" id="top">
-      <header>
-        <a href="#top" className="logo" aria-label="Moses Andrew Salivio home">
-          MS<span>.</span>
-        </a>
-        <nav aria-label="Main">
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-        </nav>
-        <a className="contact" href="#contact">
-          Get in touch <ArrowUpRight size={17} />
-        </a>
-      </header>
+      <Navigation />
       <main>
         <section className="hero">
           <div>
@@ -142,10 +263,12 @@ function Index() {
             <div className="photo">
               <img src={portrait} alt="Moses Andrew Salivio" fetchPriority="high" />
             </div>
-            <b />
-            <b />
-            <em />
-            <em />
+            <div className="satellites">
+              <b />
+              <b />
+              <em />
+              <em />
+            </div>
           </div>
         </section>
         <section id="projects" className="block-section">
@@ -159,7 +282,7 @@ function Index() {
             {projects.map((p, i) => (
               <article key={p.repo}>
                 <div className="art">
-                  <p.icon strokeWidth={1.1} size={84} />
+                  <ProjectPreview project={p} />
                   <b>0{i + 1}</b>
                 </div>
                 <div className="copy">
@@ -220,10 +343,7 @@ function Index() {
         <section className="block-section" id="contact">
           <h2>Get in touch</h2>
           <p>Have a role or project in mind? Send me an email.</p>
-          <a href={"mailto:" + email}>
-            <Mail size={20} />
-            {email}
-          </a>
+          <EmailActions />
         </section>
       </main>
       <footer>
