@@ -28,9 +28,9 @@ const email = "saliviomosesandrew8@gmail.com";
 
 const projects = [
   {
-    title: "CP360 Asset Inventory",
+    title: "CP360 Asset Inventory System",
     repo: "CP-360-Asset-Inventory",
-    category: "Inventory management",
+    category: "ContactPoint 360 · Internship",
     icon: Package,
     description:
       "I added electronic signatures to the equipment request timeline. Teams can now see who signed for an item and generate a PDF receipt without asking for a second signature.",
@@ -278,8 +278,9 @@ function Index() {
               Salivio<span>.</span>
             </h1>
             <p className="intro">
-              I build full-stack web applications with TypeScript, React and Node.js. I am looking
-              for a software engineering internship or entry-level role.
+              I build full-stack web applications with TypeScript, React and Node.js. As an intern
+              at ContactPoint 360 Philippines, I helped build an asset inventory system for tracking
+              equipment.
             </p>
             <p className="location">
               <MapPin size={16} /> Mandaue, Cebu, Philippines <i /> CIT-U ’28
@@ -347,17 +348,18 @@ function Index() {
               click on a screen and a change in a database.
             </p>
             <p>
-              That’s what drew me to the handover process in CP360. Someone who had already signed
-              for equipment could be asked to sign again. I updated the receipt flow so it could
-              reuse the signature on file.
+              During my internship at ContactPoint 360 Philippines, I worked on a small but
+              frustrating part of equipment handovers. Someone who had already signed for an item
+              could be asked to sign again. I updated the receipt process to reuse the signature on
+              file.
             </p>
             <p>
               I also learned to troubleshoot under pressure at student events. When a livestream ran
               into trouble, I had to find the cause while keeping the rest of the team informed.
             </p>
             <p>
-              I’m looking for an internship or entry-level role in backend or full-stack
-              development. I’d especially like to work on APIs and data pipelines.
+              I’m interested in backend and full-stack roles, especially opportunities to work on
+              APIs and data pipelines.
             </p>
           </div>
           <aside aria-label="Education and honors">
@@ -387,6 +389,18 @@ function Index() {
         <section className="block-section split" id="experience">
           <h2>Experience</h2>
           <div>
+            <div className="entry">
+              <small>June – August 2026 · Skyrise 4B</small>
+              <h3>IT Staff / Programmer Intern · ContactPoint 360 Philippines</h3>
+              <p>
+                Our team built the CP360 Asset Inventory System to track equipment from purchase to
+                handover. I worked on electronic signatures and PDF receipts so staff could verify
+                who received each item from the request timeline.
+              </p>
+              <a href="#projects" className="mt-3">
+                View project <ArrowUp size={15} />
+              </a>
+            </div>
             <div className="entry">
               <small>2023 – 2024</small>
               <h3>Creative Lead · USC Computer Engineering Creatives</h3>
