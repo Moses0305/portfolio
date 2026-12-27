@@ -414,10 +414,10 @@ article:hover {
     linear-gradient(90deg, #ffffff09 1px, transparent 1px) center/24px 24px;
   border-bottom: 1px solid var(--line);
 }
-article:nth-child(2) .art {
+article[data-project="local-athlete-spotlight"] .art {
   --tone: #86caff;
 }
-article:nth-child(3) .art {
+article[data-project="portfolio"] .art {
   --tone: #b097ff;
 }
 .art b {
@@ -1121,5 +1121,78 @@ body {
   }
   nav a {
     font-size: 13px;
+  }
+}
+@media (min-width: 961px) {
+  .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cards article {
+    grid-column: span 2;
+  }
+  .cards article:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+article[data-project="RhizoGuard"] .art {
+  --tone: #64dfb3;
+}
+article[data-project="NumLock"] .art {
+  --tone: #ffce74;
+}
+.water-chart div,
+.lock-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.copy a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.water-chart,
+.lock-panel {
+  height: 106px;
+  padding: 9px 14px;
+}
+.water-chart div {
+  justify-content: start;
+  gap: 6px;
+}
+.water-chart div:last-child {
+  font: 10px monospace;
+  color: #ccc;
+}
+.water-chart svg:not(.lucide) {
+  width: 100%;
+  height: 52px;
+}
+.lock-panel > div:first-child {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.keypad i {
+  font: 11px/19px monospace;
+  text-align: center;
+  width: 26px;
+  border-radius: 4px;
+  background: #ffce741a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  article:is(:hover, :focus-within) .keypad i:nth-child(5) {
+    animation: press-key 0.85s ease-in-out 2;
+  }
+  @keyframes press-key {
+    50% {
+      background: #ffce74;
+      color: #141416;
+      transform: scale(0.9);
+    }
   }
 }

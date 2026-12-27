@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import {
   ArrowDown,
+  Leaf,
+  LockKeyhole,
   ArrowUp,
   ArrowUpRight,
   FileText,
@@ -35,6 +37,24 @@ const projects = [
     description:
       "I added electronic signatures to the equipment request timeline. Teams can now see who signed for an item and generate a PDF receipt without asking for a second signature.",
     stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
+  },
+  {
+    title: "RhizoGuard",
+    repo: "RhizoGuard",
+    category: "Thesis · Mangrove monitoring",
+    icon: Leaf,
+    description:
+      "My thesis project pairs water sensor readings with camera images of mangrove restoration sites. Reviewers can check the pH, salinity and tide level at the time of a flagged image.",
+    stack: ["React", "TypeScript", "Python", "ESP32", "Raspberry Pi"],
+  },
+  {
+    title: "NumLock",
+    repo: "NumLock",
+    category: "Embedded systems · Simulator",
+    icon: LockKeyhole,
+    description:
+      "This interactive door lock simulator lets you try a keypad, watch the lock respond and review access logs. It can also generate an Arduino sketch for an ESP32 board.",
+    stack: ["React", "TypeScript", "Web Serial", "ESP32", "Arduino"],
   },
   {
     title: "Local Athlete Spotlight",
@@ -234,6 +254,39 @@ function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
             <i />
           </div>
         </div>
+      ) : project.repo === "RhizoGuard" ? (
+        <div className="water-chart">
+          <div>
+            <project.icon size={20} /> Water conditions
+          </div>
+          <svg viewBox="0 0 180 50" fill="none" stroke="currentColor">
+            <path opacity=".22" d="M0 9H180M0 25H180M0 41H180" />
+            <path
+              pathLength="1"
+              strokeWidth="2"
+              d="M1 38Q18 40 30 25T60 20T90 32T120 17T150 13T179 7"
+            />
+            <path
+              pathLength="1"
+              stroke="#77bbff"
+              strokeWidth="2"
+              d="M1 24Q18 12 30 19T60 34T90 23T120 32T150 28T179 23"
+            />
+          </svg>
+          <div>Salinity · Water level</div>
+        </div>
+      ) : project.repo === "NumLock" ? (
+        <div className="lock-panel">
+          <div>
+            <project.icon size={27} />
+            Locked
+          </div>
+          <div className="keypad">
+            {Array.from("123456789*0#").map((key) => (
+              <i key={key}>{key}</i>
+            ))}
+          </div>
+        </div>
       ) : project.repo === "local-athlete-spotlight" ? (
         <div className="stats">
           <div>
@@ -311,14 +364,14 @@ function Index() {
         </section>
         <section id="projects" className="block-section">
           <div className="heading">
-            <h2>Selected projects</h2>
+            <h2>Projects</h2>
             <a href={github}>
               View GitHub <ArrowUpRight size={17} />
             </a>
           </div>
           <div className="cards">
             {projects.map((p, i) => (
-              <article key={p.repo}>
+              <article key={p.repo} data-project={p.repo}>
                 <div className="art">
                   <ProjectPreview project={p} />
                   <b>0{i + 1}</b>
