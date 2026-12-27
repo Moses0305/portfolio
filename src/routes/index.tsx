@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import portrait from "@/assets/moses-portrait.jpg";
 export const Route = createFileRoute("/")({ component: Index });
-const github = "https://github.com/Bobecue";
+const github = "https://github.com/Moses0305";
 const email = "saliviomosesandrew8@gmail.com";
 
 const projects = [
